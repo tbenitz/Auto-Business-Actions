@@ -96,7 +96,7 @@ def generate(b,prefs,aid):
             return out
         except ValueError as exc:
             last_error=str(exc);repair=True
-    raise RuntimeError("Incomplete deliverable after "+str(len(limits))+" attempts (up to 393216 output tokens); prior versions preserved. Last issue: "+last_error)
+    raise RuntimeError("Incomplete deliverable after "+str(len(limits))+" attempts (up to "+str(max(limits))+" output tokens); prior versions preserved. Last issue: "+last_error)
 def parse_deliverable(r,aid,title):
     choice=r["choices"][0];m=choice["message"];content=(m.get("content") or "").strip()
     if not content:raise ValueError("Empty response")
