@@ -1,0 +1,30 @@
+name: Validate dashboard
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m py_compile server.py
+      - run: |
+          python -c 'import re,pathlib; pathlib.Path("/tmp/aba.js").write_text(re.search(r"<script>(.*?)</script>",pathlib.Path("index.html").read_text(),re.S).group(1))'
+          node --check /tmp/aba.js
+      - name: Verify private server routes
+        run: |
+          ABA_DATA=/tmp/aba-test.json python server.py &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/api/health && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8765/api/state | python -c 'import sys,json; assert json.load(sys.stdin)["_revision"] == 0'
+          curl -fsS http://127.0.0.1:8765/ > /tmp/aba.html
+          grep -q 'Auto Business Actions' /tmp/aba.html
