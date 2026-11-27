@@ -46,3 +46,7 @@ GitHub Pages is for the project demo; host a real commercial business or product
 
 ## Verification
 The browser script has been syntax-checked. Live API requests, provider connections and production deployment require credentials/configuration and have not been end-to-end validated.
+
+## v1.2 — Plan-first onboarding
+
+Enter just a business idea; name and all other profile fields are optional. With DeepSeek connected, creating a business automatically generates a strategy plan and opens Deliverables. Existing businesses can use **Generate business plan** on Overview. The strategy response must contain ten distinct substantive sections, including pricing, customer acquisition, operations, a 30/60/90-day roadmap and first-week tasks. Incomplete outputs are retried automatically; if live research fails, the fallback must label assumptions and unverified hypotheses. Existing profiles and deliverables are preserved. Browser validator smoke tests cover rejected questionnaires, profile echoes and duplicated sections; live model output requires an API key to verify.
